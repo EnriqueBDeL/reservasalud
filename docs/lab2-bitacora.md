@@ -152,6 +152,12 @@ Para documentarla en un borrador privado de GitHub:
 
 ## Sesión 2 (Partes D a F)
 
+### Parte E4 - Caracterización de cancelación e historial
+
+Las pruebas caracterizan la cancelación válida y su SMS, los errores al cancelar dos veces o una cita inexistente, la liberación del hueco tras cancelar, el orden y estado de las citas del historial, el historial vacío y las duraciones de las tres especialidades.
+
+No añadí una prueba automática para cancelar con menos de 24 horas de antelación: la regla usa `datetime.now()` y el resultado de una prueba basada en “mañana” depende del día y la hora de ejecución. Además, una cita de mañana podría caer en fin de semana o fuera del horario permitido. En la Parte G se hará determinista usando un reloj controlable.
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
