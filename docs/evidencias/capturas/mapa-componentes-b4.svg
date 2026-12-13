@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520">
+  <rect width="1180" height="520" fill="#ffffff"/>
+  <text x="590" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1f4e79">
+    Mapa de componentes - reservar una cita
+  </text>
+
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#4c78a8"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="205" width="180" height="90" rx="12" fill="#e8f1fa" stroke="#4c78a8" stroke-width="3"/>
+  <text x="120" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#243447">Navegador</text>
+  <text x="120" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#243447">o curl</text>
+
+  <rect x="290" y="205" width="180" height="90" rx="12" fill="#e8f1fa" stroke="#4c78a8" stroke-width="3"/>
+  <text x="380" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#243447">main.py</text>
+
+  <rect x="550" y="205" width="220" height="90" rx="12" fill="#fde9e7" stroke="#c62828" stroke-width="3"/>
+  <text x="660" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8e1b1b">ServicioCitas</text>
+  <text x="660" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8e1b1b">.reservar()</text>
+
+  <rect x="910" y="85" width="220" height="90" rx="12" fill="#fff3cd" stroke="#c62828" stroke-width="3"/>
+  <text x="1020" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#243447">PostgreSQL</text>
+  <text x="1020" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#243447">Base de datos</text>
+
+  <rect x="910" y="205" width="220" height="90" rx="12" fill="#fff3cd" stroke="#c62828" stroke-width="3"/>
+  <text x="1020" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#243447">SMTP / Mailpit</text>
+  <text x="1020" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#243447">Servidor de SMS</text>
+
+  <rect x="910" y="325" width="220" height="90" rx="12" fill="#fff3cd" stroke="#c62828" stroke-width="3"/>
+  <text x="1020" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#243447">Reloj del sistema</text>
+  <text x="1020" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#243447">datetime.now()</text>
+
+  <line x1="210" y1="250" x2="290" y2="250" stroke="#4c78a8" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="470" y1="250" x2="550" y2="250" stroke="#4c78a8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <line x1="770" y1="230" x2="910" y2="130" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <text x="832" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c62828">consulta SQL</text>
+
+  <line x1="770" y1="250" x2="910" y2="250" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <text x="840" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c62828">envía SMS</text>
+
+  <line x1="770" y1="270" x2="910" y2="370" stroke="#c62828" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <text x="832" y="339" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c62828">lee la hora</text>
+
+  <rect x="410" y="445" width="360" height="48" rx="8" fill="#fde9e7" stroke="#c62828" stroke-width="2"/>
+  <text x="590" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8e1b1b">
+    3 dependencias externas marcadas en rojo
+  </text>
+</svg>
