@@ -10,6 +10,7 @@ coverage.xml
 htmlcov/
 .scannerwork/
 .env
+docs/evidencias/estudiante.env
 *.egg-info/
 # Paquete de evidencias: se adjunta a la Release, no se confirma
 evidencias-lab*.tar.gz*
