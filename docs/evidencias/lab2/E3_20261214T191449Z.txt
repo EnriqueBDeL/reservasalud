@@ -1,0 +1,8 @@
+== EVIDENCIA E3 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:14:50Z
+== QUÉ DEMUESTRA: Suite completa de pruebas
+== ORDEN: pytest -q
+
+..........................................                               [100%]
+42 passed in 16.26s
+
+== CÓDIGO DE SALIDA: 0

@@ -1,0 +1,43 @@
+== EVIDENCIA E1 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:14:48Z
+== QUÉ DEMUESTRA: Estado del repositorio y ramas
+== ORDEN: git status -sb
+
+## docs/plan-acs-cierre-lab2
+A  docs/evidencias/lab2/E10a_20261213T210415Z.txt
+A  docs/evidencias/lab2/E10b_20261213T210841Z.txt
+ M docs/evidencias/lab2/INDICE.md
+ M docs/lab2-bitacora.md
+ M docs/lab2-ia.md
+ M docs/quality/PLAN-ACS.md
+ M pyproject.toml
+ M requirements.in
+ M requirements.txt
+A  src/citas_api/adaptadores/__init__.py
+A  src/citas_api/adaptadores/notificador_smtp.py
+A  src/citas_api/adaptadores/reloj_sistema.py
+A  src/citas_api/adaptadores/repositorio_sql.py
+A  src/citas_api/api/__init__.py
+A  src/citas_api/api/app.py
+A  src/citas_api/aplicacion/__init__.py
+A  src/citas_api/aplicacion/citas.py
+A  src/citas_api/dominio/errores.py
+A  src/citas_api/dominio/modelos.py
+A  src/citas_api/dominio/puertos.py
+ M src/citas_api/main.py
+ M tests/caracterizacion/test_cancelar_historial.py
+A  tests/unit/__init__.py
+A  tests/unit/dobles.py
+A  tests/unit/test_api.py
+A  tests/unit/test_casos_de_uso.py
+?? .github/CODEOWNERS
+?? .github/dependabot.yml
+?? docs/adr/0002-arquitectura-como-prueba.md
+?? docs/adr/0003-eliminar-python-multipart.md
+?? docs/evidencias/lab2/E11a_20261213T211207Z.txt
+?? docs/evidencias/lab2/E11b_20261213T211220Z.txt
+?? docs/evidencias/lab2/E12a_20261213T220221Z.txt
+?? docs/evidencias/lab2/E12b_20261213T220312Z.txt
+?? docs/evidencias/lab2/E14a_20261213T220629Z.txt
+?? docs/evidencias/lab2/E1_20261214T191448Z.txt
+
+== CÓDIGO DE SALIDA: 0

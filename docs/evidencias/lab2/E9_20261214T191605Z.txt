@@ -1,0 +1,7 @@
+== EVIDENCIA E9 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:16:06Z
+== QUÉ DEMUESTRA: Complejidad ciclomatica maxima
+== ORDEN: ruff check --select C901 src
+
+All checks passed!
+
+== CÓDIGO DE SALIDA: 0

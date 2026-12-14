@@ -1,0 +1,10 @@
+== EVIDENCIA E12a · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=refactor/puertos-adaptadores · commit=8eba649 · hora=2026-12-13T22:02:21Z
+== QUÉ DEMUESTRA: G0: Gitleaks bloquea un secreto
+== ORDEN: git commit -m test: prueba de fuego de G0
+
+No .pre-commit-config.yaml file was found
+- To temporarily silence this, run `PRE_COMMIT_ALLOW_NO_CONFIG=1 git ...`
+- To permanently silence this, install pre-commit with the --allow-missing-config option
+- To uninstall pre-commit run `pre-commit uninstall`
+
+== CÓDIGO DE SALIDA: 1

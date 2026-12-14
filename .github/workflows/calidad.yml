@@ -29,7 +29,7 @@ jobs:
         image: postgres:17.12-alpine
         env:
           POSTGRES_USER: reservasalud
-          POSTGRES_PASSWORD: reservasalud
+          POSTGRES_PASSWORD: ${{ vars.POSTGRES_PASSWORD || 'reservasalud' }}
           POSTGRES_DB: reservasalud
         ports: ["15432:5432"]
         options: >-
@@ -50,7 +50,7 @@ jobs:
 
       - name: Instalar dependencias y el proyecto
         run: |
-          pip install -r requirements.txt -r requirements-dev.txt
+          pip install --only-binary :all: -r requirements.txt -r requirements-dev.txt
           pip install --no-deps -e .
 
       - name: Estilo (Ruff)

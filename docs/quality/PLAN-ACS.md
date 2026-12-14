@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-13 | Autor del repositorio | Diagnóstico inicial de citas-api, requisitos RC-n, gates G0-G3 y decisión de arquitectura |
+| 0.1 (cierre Lab 2) | 2026-12-13 | Autor del repositorio | Gates G0-G3 implantados y métricas finales registradas para v1.0.0 |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 `citas-api` es el servicio web de ReservaSalud que permite reservar, cancelar y consultar citas de pacientes.
@@ -86,15 +87,15 @@ No se fija todavía cobertura global ni pruebas de mutación: se completará en 
 reales. Los datos serán ficticios y cada prueba aislará su base de datos y buzón.
 
 ## 7. Quality Gates  ·  Lab 2 (G0–G3), Lab 3 (G5), Lab 4 (G4), Lab 5 (G6)
-| Gate | Criterio | Umbral | Acción | Responsable | Evidencia |
-|---|---|---|---|---|---|
-| G0 | Estilo, secretos y arquitectura antes del commit | Ruff limpio, 0 secretos añadidos, 3 contratos de arquitectura verdes | Bloqueo hard por pre-commit | Autor del cambio | Hook local y E12 |
-| G1 | Build, pruebas, SAST y SCA en cada PR | pytest verde; Semgrep 0 hallazgos propios/registrados bloqueantes; Trivy 0 CVE altas/críticas corregibles | Bloqueo hard | Autor y revisor | Workflow G1 y E13/E14 |
-| G2 | Código nuevo según «Sonar way» | 0 issues nuevos, hotspots revisados, cobertura nueva >= 80 %, duplicación nueva <= 3 % | Bloqueo hard | Responsable de calidad | SonarQube PR y E13 |
-| G3 | Propiedad y revisión del código | 1 aprobación válida, de CODEOWNER, sin aprobaciones obsoletas y conversaciones resueltas | Bloqueo hard | Revisor asignado | Ruleset, CODEOWNERS y E14 |
-| G4 | Seguridad de despliegues e imágenes | Planificado | Planificado | Responsable de plataforma | Evidencia del Lab 4 |
-| G5 | Pruebas dinámicas y extremo a extremo | Planificado | Planificado | Responsable de calidad | Evidencia del Lab 3 |
-| G6 | Producción, SLO e incidentes | Planificado | Planificado | Operaciones | Evidencia del Lab 5 |
+| Gate | Criterio | Umbral | Acción | Estado | Responsable | Evidencia |
+|---|---|---|---|---|---|---|
+| G0 | Estilo, secretos y arquitectura antes del commit | Ruff limpio, 0 secretos añadidos, 3 contratos de arquitectura verdes | Bloqueo hard por pre-commit | Implantado | Autor del cambio | `.pre-commit-config.yaml` y E12a/E12b |
+| G1 | Build, pruebas, SAST y SCA en cada PR | pytest verde; Semgrep 0 hallazgos propios/registrados bloqueantes; Trivy 0 CVE altas/críticas corregibles | Bloqueo hard | Implantado | Autor y revisor | `.github/workflows/calidad.yml` y E13/E14a |
+| G2 | Código nuevo según «Sonar way» | 0 issues nuevos, hotspots revisados, cobertura nueva >= 80 %, duplicación nueva <= 3 % | Bloqueo hard | Implantado | Responsable de calidad | Check `G2 · SonarQube Cloud` y E13b |
+| G3 | Propiedad y revisión del código | 1 aprobación válida, de CODEOWNER, sin aprobaciones obsoletas y conversaciones resueltas | Bloqueo hard | Implantado | Revisor asignado | Ruleset `main protegida`, `.github/CODEOWNERS` y E14b/E14c |
+| G4 | Seguridad de despliegues e imágenes | Planificado | Planificado | Planificado | Responsable de plataforma | Evidencia del Lab 4 |
+| G5 | Pruebas dinámicas y extremo a extremo | Planificado | Planificado | Planificado | Responsable de calidad | Evidencia del Lab 3 |
+| G6 | Producción, SLO e incidentes | Planificado | Planificado | Planificado | Operaciones | Evidencia del Lab 5 |
 
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 G0 impide que entren secretos por Git. G1 combina Semgrep para vulnerabilidades propias y Trivy para
@@ -116,14 +117,14 @@ dinámicamente, lockfiles exactos, Gitleaks, revisión de CODEOWNERS y análisis
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 | Métrica | Línea base Lab 2 | Objetivo / umbral | v1.0.0 |
 |---|---:|---:|---:|
-| Líneas de código | 622 | Sin objetivo de crecimiento aislado | Pendiente en Parte J |
-| Deuda técnica | 89 min | Ratio del código nuevo <= 5 % | Pendiente |
-| Ratio de deuda técnica | 0,48 % (Sonar: 0,5 %) | <= 5 % | Pendiente |
-| Mantenibilidad | Rating A; 10 issues | Sin degradación nueva | Pendiente |
-| Complejidad máxima medida | `reservar` 13; `cancelar` 5 | Código nuevo <= 10 | Pendiente |
-| Hotspot | `servicio_citas.py`, puntuación 240 | Reducir tras refactorizar | Pendiente |
-| Seguridad | 9 security issues; vulnerabilidad SQL encontrada | 0 vulnerabilidades altas/críticas fuera de plazo | Pendiente |
-| Pruebas | 1 prueba heredada visible | >= 25 casos de caracterización | Pendiente |
+| Líneas de código | 622 | Sin objetivo de crecimiento aislado | 695 |
+| Deuda técnica | 89 min | Ratio del código nuevo <= 5 % | 81 min |
+| Ratio de deuda técnica | 0,48 % (Sonar: 0,5 %) | <= 5 % | 0,4 % |
+| Mantenibilidad | Rating A; 10 issues | Sin degradación nueva | Rating A (1.0) |
+| Complejidad máxima medida | `reservar` 13; `cancelar` 5 | Código nuevo <= 10 | `validar_solicitud` 8 |
+| Hotspot | `servicio_citas.py`, puntuación 240 | Reducir tras refactorizar | `servicio_citas.py` eliminado (arquitectura hexagonal) |
+| Seguridad | 9 security issues; vulnerabilidad SQL encontrada | 0 vulnerabilidades altas/críticas fuera de plazo | 5 vulnerabilidades; 0 hotspots (SQLi corregida) |
+| Pruebas | 1 prueba heredada visible | >= 25 casos de caracterización | 42 pruebas (32 caracterización + 10 unitarias) |
 
 ## 13. Riesgos  ·  Lab 2
 | Riesgo | Probabilidad | Impacto | Mitigación |

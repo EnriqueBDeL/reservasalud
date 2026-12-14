@@ -1,0 +1,10 @@
+== EVIDENCIA E12b · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=refactor/puertos-adaptadores · commit=8eba649 · hora=2026-12-13T22:03:12Z
+== QUÉ DEMUESTRA: G0: import-linter bloquea un import prohibido
+== ORDEN: git commit -am test: import prohibido
+
+No .pre-commit-config.yaml file was found
+- To temporarily silence this, run `PRE_COMMIT_ALLOW_NO_CONFIG=1 git ...`
+- To permanently silence this, install pre-commit with the --allow-missing-config option
+- To uninstall pre-commit run `pre-commit uninstall`
+
+== CÓDIGO DE SALIDA: 1

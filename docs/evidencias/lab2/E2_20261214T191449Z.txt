@@ -1,0 +1,7 @@
+== EVIDENCIA E2 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:14:49Z
+== QUÉ DEMUESTRA: Comprobacion de estilo con Ruff
+== ORDEN: ruff check src tests
+
+All checks passed!
+
+== CÓDIGO DE SALIDA: 0

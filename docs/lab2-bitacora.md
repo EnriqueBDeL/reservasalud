@@ -160,4 +160,32 @@ No añadí una prueba automática para cancelar con menos de 24 horas de antelac
 
 ## Sesión 3 (Partes G y H)
 
+### Parte G7 - Pruebas unitarias con dobles
+
+Añadí un repositorio en memoria (fake), un notificador espía (spy) y un reloj fijo (stub). Las pruebas cubren la asignación del primer profesional disponible, el siguiente profesional cuando el primero está ocupado, la falta de disponibilidad sin SMS, la cancelación de citas inexistentes y pasadas, y los tres límites de antelación para cancelar. También comprueban que la API traduce errores de dominio a HTTP 404 y 422.
+
+Las 10 pruebas unitarias pasan sin los servicios de ReservaSalud. La regla de cancelación es determinista: se permite cancelar con 24 horas exactas o más, y se rechaza con 23 horas y 59 minutos.
+
+### Parte G8 - Tiempo y determinismo
+
+Medí cada suite cinco veces con `scripts/medir_suites.sh`. La caracterización tuvo 32 casos, con una media de 6,169 s de tiempo de pruebas (192,8 ms por caso); la suite unitaria tuvo 10 casos, con una media de 0,114 s (11,4 ms por caso).
+
+Para una suite hipotética de 400 casos y un 90 % de pruebas unitarias:
+
+1. **Todas de caracterización:** `400 × 192,8 ms = 77 120 ms = 77,12 s`.
+2. **Pirámide 90/10:** `0,9 × 400 × 11,4 ms + 0,1 × 400 × 192,8 ms = 4 104 ms + 7 712 ms = 11 816 ms = 11,816 s`.
+3. **Comparación:** `77,12 / 11,816 ≈ 6,53`; la suite piramidal tardaría unas 6,53 veces menos con estos promedios.
+
+La suite unitaria cumple la comprobación de capacidad para ser probada: corre con los servicios de ReservaSalud parados y usa un reloj fijo. Sin embargo, actualmente solo 10 de los 42 casos de la suite son unitarios (23,8 %), así que el conjunto todavía no alcanza el objetivo del plan de ACS de 90 %.
+
+Guardé E10a con las mediciones y E10b con las pruebas unitarias tras parar los contenedores de este proyecto. Usé `docker compose stop` para conservar los volúmenes y limité la comprobación de contenedores al proyecto ReservaSalud.
+
+### Parte H2 - Contratos de arquitectura
+
+Los contratos comprueban las capas, las dependencias prohibidas del dominio y las dependencias prohibidas de los casos de uso. La prueba de fuego demuestra la dependencia transitiva: `aplicacion` importa `dominio.modelos`, así que si `modelos` importa `smtplib` o SQLAlchemy, el grafo completo desde `aplicacion` también llega a esos paquetes. Por eso se rompe el contrato de aplicación aunque no se haya editado ningún archivo de esa capa. Esto demuestra que una revisión solo de imports directos no basta para proteger la arquitectura.
+
+### Parte I4 - Dependencia vulnerable sin uso
+
+Trivy comprueba las dependencias durante las ejecuciones del pipeline y puede bloquear un PR o push si el manifiesto contiene una versión vulnerable. Dependabot vigila las dependencias y puede avisar o abrir un PR cuando se publica un aviso nuevo, aunque no haya cambios ni una ejecución del pipeline. Por eso, si mañana se publica una CVE nueva para una dependencia que hoy está limpia, Dependabot puede alertarnos de forma continua; Trivy la detectará en la siguiente ejecución de su análisis.
+
 ## Sesión 4 (Partes I y J)

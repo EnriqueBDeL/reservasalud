@@ -1,0 +1,9 @@
+== EVIDENCIA E13 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:16:06Z
+== QUÉ DEMUESTRA: Configuracion de gates y CI
+== ORDEN: ls -la .pre-commit-config.yaml .github/workflows/calidad.yml sonar-project.properties
+
+-rwxrwxrwx 1 enrique enrique 4071 Dec 14 20:12 .github/workflows/calidad.yml
+-rwxrwxrwx 1 enrique enrique 1294 Dec 14 20:12 .pre-commit-config.yaml
+-rwxrwxrwx 1 enrique enrique  402 Dec 14 20:12 sonar-project.properties
+
+== CÓDIGO DE SALIDA: 0

@@ -89,8 +89,7 @@ def test_especialidades_devuelve_tres_especialidades_y_duraciones(cliente):
 
     assert r.status_code == 200
     assert {
-        especialidad["especialidad"]: especialidad["duracion_min"]
-        for especialidad in r.json()
+        especialidad["especialidad"]: especialidad["duracion_min"] for especialidad in r.json()
     } == {
         "cardiologia": 45,
         "dermatologia": 30,

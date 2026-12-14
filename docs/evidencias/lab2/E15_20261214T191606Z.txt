@@ -1,0 +1,9 @@
+== EVIDENCIA E15 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:16:07Z
+== QUÉ DEMUESTRA: Resumen de cierre Lab 2
+== ORDEN: git log -n 3 --oneline
+
+da53318 Merge remote-tracking branch 'origin/chore/plantilla-pr' into docs/plan-acs-cierre-lab2
+ae1ab89 ci: gates G0, G1 y G2 del plan de ACS
+8eba649 refactor: retirar ServicioCitas tras migrar a puertos y adaptadores
+
+== CÓDIGO DE SALIDA: 0
