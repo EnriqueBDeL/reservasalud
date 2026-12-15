@@ -1,0 +1,23 @@
+== EVIDENCIA E14a · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=test/fuego-semgrep · commit=fcaa008 · hora=2026-12-13T22:06:29Z
+== QUÉ DEMUESTRA: G1: Semgrep bloquea SQL construido con cadenas
+== ORDEN: bash -c gh run view  --log-failed | grep sql-construida-con-cadenas; gh pr checks
+
+run or job ID required when not running interactively
+
+Usage:  gh run view [<run-id>] [flags]
+
+Flags:
+  -a, --attempt uint      The attempt number of the workflow run
+      --exit-status       Exit with non-zero status if run failed
+  -j, --job string        View a specific job ID from a run
+  -q, --jq expression     Filter JSON output using a jq expression
+      --json fields       Output JSON with the specified fields
+      --log               View full log for either a run or specific job
+      --log-failed        View the log for any failed steps in a run or specific job
+  -t, --template string   Format JSON output using a Go template; see "gh help formatting"
+  -v, --verbose           Show job steps
+  -w, --web               Open run in the browser
+  
+no pull requests found for branch "test/fuego-semgrep"
+
+== CÓDIGO DE SALIDA: 1

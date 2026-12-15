@@ -1,0 +1,8 @@
+== EVIDENCIA E4 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:15:18Z
+== QUÉ DEMUESTRA: Pruebas de caracterizacion
+== ORDEN: pytest tests/caracterizacion -q
+
+................................                                         [100%]
+32 passed in 10.73s
+
+== CÓDIGO DE SALIDA: 0

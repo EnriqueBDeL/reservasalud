@@ -1,0 +1,8 @@
+== EVIDENCIA E5 · alumno=E006 · repo=EnriqueBDeL/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=da53318 · hora=2026-12-14T19:15:45Z
+== QUÉ DEMUESTRA: Pruebas unitarias con dobles
+== ORDEN: pytest tests/unit -q
+
+..........                                                               [100%]
+10 passed in 5.77s
+
+== CÓDIGO DE SALIDA: 0
